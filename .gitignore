@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime data — the store creates this on first write
+data/expenses.json
+
+# internal build plan, not part of the submission
+PLAN.md
