@@ -19,8 +19,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# The bundled UI is served from this same origin, so it needs no CORS. This is only so
-# the design file still works when opened straight off disk (file://) during review.
+# Open CORS so a browser client on another origin (or opened from disk over file://) can
+# call the API. Everything here is public read/write anyway — there is nothing to protect.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -81,6 +81,7 @@ def delete_expense(expense_id: str) -> Response:
     return Response(status_code=204)
 
 
-# last, so it can never shadow an API route: the expense tracker UI at /app
+# Optional: if a frontend/ directory exists next to src/, serve it at /app. Mounted last so
+# it can never shadow an API route, and skipped entirely when the directory isn't there.
 if FRONTEND_DIR.is_dir():
     app.mount("/app", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

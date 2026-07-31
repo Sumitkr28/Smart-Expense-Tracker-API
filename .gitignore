@@ -4,8 +4,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# runtime data — the store creates this on first write
-data/expenses.json
+# runtime data — the store creates this directory on first write
+data/
 
-# internal build plan, not part of the submission
+# kept locally, not part of the submission: the build plan and the separate UI work
 PLAN.md
+design/
+frontend/
